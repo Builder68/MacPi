@@ -41,7 +41,7 @@ Apart from the SCSI port, all of this is Aurora68's work. None of it has been tr
 | CPLD firmware | [`cpld/512/`](cpld/512), ID `001055nn` | [`cpld/plus/`](cpld/plus), ID `00105Fnn` |
 | In Aurora68's `cmdline.txt` | `mac.board=512ke-scsi` | `mac.board=plus` |
 
-Both counts include J6, JP1 and C34, which are only needed for [auxiliary power](docs/auxiliary-power.md). The board's silkscreen also names the
+Both counts include J6, JP1 and C34, which are only needed for [external power through J6](docs/auxiliary-power.md). The board's silkscreen also names the
 128K and 512K; those have not been simulated.
 
 **`mac.board=512ke-scsi`** is one of this project's own patches, and has run in an emulator only, with no
@@ -103,8 +103,8 @@ the board's J3 and J4 plug into them:
   PiStorm Rev B or a MacPi SE card, but [the pins differ](docs/cpld-pins.md).
 - **Use only an Aurora68 SD card.**
 - **Measure the 68000's clock (pin 15) first.** It goes straight into the CPLD, whose inputs are not made for 5 V.
-- **Never power the Pi from its own USB while the board is in the Mac.** The Mac's +5 V feeds the board and the Pi with no fuse.
-- **Leave JP1 open,** unless the board has [a supply of its own](docs/auxiliary-power.md).
+- **Power the board from one source only.** Normally that is the Mac: leave JP1 open and the Pi's USB power input unconnected. An
+  external supply can be used instead, [through J6 or through the Pi](docs/auxiliary-power.md), but only with two header pins left out.
 - 512Ke build: R11 to R28 (110 ohm, 0402) must be rated **1/8 W**. A SCSI line held low takes about 70 mW in each.
 
 ## Help and feedback

@@ -167,8 +167,8 @@ MacPi has not run in a real Macintosh, but several of its design choices rest on
 - **Use only an Aurora68 SD card.** Emu68’s own card for the original PiStorm can program the CPLD by itself at start-up.
 - **Measure the 68000’s clock (pin 15) first.** It goes straight to the EPM240, whose inputs are not made for 5 V.
 - **Fit SN74CB3T3384 parts for U6 and U7,** not SN74CB3Q3384A, which lets 5 V through.
-- **Never power the Pi from its own USB** while the board is in the Mac.
-- **Leave JP1 open** unless the board has [a supply of its own](auxiliary-power.md).
+- **Power the board from one source only.** Normally that is the Mac: leave JP1 open and the Pi's USB power input unconnected. An
+  external supply can be used instead, [through J6 or through the Pi](auxiliary-power.md), but only with two header pins left out.
 - **512Ke build:** check that a ribbon plug on J5, under the board, clears the logic board.
 
 ## Conclusion
