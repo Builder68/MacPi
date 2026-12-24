@@ -67,6 +67,7 @@ commits.
 | Folder | Contents |
 |---|---|
 | [`gerbers/`](gerbers) | Gerber and drill files, exported from KiCad 10 |
+| [`bom/`](bom/MacPi_V1.0_bom.csv) | the parts list, with the parts each build needs |
 | [`docs/`](docs) | the [schematic](docs/schematic.pdf), [the simulation](docs/workbench.md), [the tools](docs/toolchain.md), the [firmware comparison](docs/firmware-comparison.md), the [CPLD pins](docs/cpld-pins.md) and pictures |
 | [`cpld/`](cpld/README.md) | both firmwares: source, pin assignments, timing constraints and compiled files |
 | [`tests/`](tests) | the testbenches, the script that runs them all, and [the last results](tests/results.txt) |
