@@ -89,6 +89,14 @@ Mac's Interrupt button through a reset gives the Mac back to its own 68000.
 
 **SCSI on a 512Ke.** The SCSI chip sits at the address a Plus uses for its own, $580000.
 
+## Fitting it on the Mac
+
+The 68000 stays on the logic board. **Two 1x32 female header strips (2.54 mm) are soldered to its legs, one along each side,** and
+the board's J3 and J4 plug into them:
+
+- J3 goes to the 68000's pins 1 to 32, J4 to pins 33 to 64. Match pin 1 before pressing the board down.
+- Each strip contact is soldered to one leg. Check for bridges between neighbouring legs before powering up.
+
 ## Before you try it
 
 - **Load only the firmware that matches the build.** The chip is the same as on a
