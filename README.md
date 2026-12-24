@@ -97,7 +97,6 @@ Mac's Interrupt button through a reset gives the Mac back to its own 68000.
 - **Measure the 68000's clock (pin 15) first.** It goes straight into the CPLD, whose inputs are not made for 5 V.
 - **Never power the Pi from its own USB while the board is in the Mac.** The Mac's +5 V feeds the board and the Pi with no fuse.
 - **Leave JP1 open,** unless the board has [a supply of its own](docs/auxiliary-power.md).
-- **Do not fit an SN74CB3Q3384A for U6 or U7.** It looks the same, but lets 5 V through to the CPLD.
 - 512Ke build: R11 to R28 (110 ohm, 0402) must be rated **1/8 W**. A SCSI line held low takes about 70 mW in each.
 
 ## Help and feedback
