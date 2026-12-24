@@ -3,7 +3,7 @@ C1 C2 C3 C4 C5 C6 C7 C8 C9 C10 C11 C12 C13 C15 C17,15,100 nF,0402,,,C1525,Both,
 C14 C16 C18,3,22 uF 16 V tantalum,EIA-3528 (case B),TAJB226K016RNJ,Kyocera AVX,C8020,Both,
 C19 C23,2,22 uF tantalum,EIA-3528 (case B),,,,512Ke only,
 C20 C21 C22,3,100 nF,0402,,,,512Ke only,
-C34,1,330 uF tantalum,EIA-6032 (case C),,,,Auxiliary power only,
+C34,1,330 uF tantalum,EIA-6032 (case C),,,,Only for external power through J6,
 D1,1,Green LED,0603,KT-0603G,,C12624,Both,Activity light
 D2,1,SM5817 Schottky diode,SOD-123,,,,512Ke only,
 J2,1,"2x20 pin header, right angle, 2.54 mm",Through-hole,TSW-120-08-L-D-RA,Samtec,,Both,To the Raspberry Pi
@@ -11,8 +11,8 @@ J3,1,"1x32 pin header, 2.54 mm",Through-hole,,,,Both,"To the 68000, pins 1 to 32
 J4,1,"1x32 pin header, 2.54 mm",Through-hole,,,,Both,"To the 68000, pins 33 to 64; on the bottom side"
 (on the Mac),2,"1x32 female header strip, 2.54 mm, standard height",Through-hole,,,,Both,"Not on the board: soldered to the legs of the Mac's 68000; J3 and J4 plug in"
 J5,1,"2x13 pin header, right angle, 2.54 mm",Through-hole,,,,512Ke only,SCSI ribbon cable; on the bottom side
-J6,1,"1x4 pin header, right angle, 2.54 mm",Through-hole,,,,Auxiliary power only,+5 V input
-JP1,1,"1x2 pin header and jumper, 2.54 mm",Through-hole,,,,Auxiliary power only,Leave open: see docs/auxiliary-power.md
+J6,1,"1x4 pin header, right angle, 2.54 mm",Through-hole,,,,Only for external power through J6,+5 V input
+JP1,1,"1x2 pin header and jumper, 2.54 mm",Through-hole,,,,Only for external power through J6,Closed only when powered through J6: see docs/auxiliary-power.md
 R1 R2,2,4.7 kohm,0402,,,C25900,Both,
 R10,1,330 ohm,0402,,,C25104,Both,
 R11 R12 R13 R14 R15 R16 R17 R18 R19 R20 R21 R22 R23 R24 R25 R26 R27 R28,18,110 ohm,0402,,,,512Ke only,Must be rated 1/8 W
