@@ -1,0 +1,29 @@
+------------------------------------------------------------
+Timing Analyzer Summary
+------------------------------------------------------------
+
+Type  : Setup 'PI_CLK'
+Slack : 0.089
+TNS   : 0.000
+
+Type  : Setup 'C8M'
+Slack : 122.806
+TNS   : 0.000
+
+Type  : Hold 'PI_CLK'
+Slack : 1.078
+TNS   : 0.000
+
+Type  : Hold 'C8M'
+Slack : 1.386
+TNS   : 0.000
+
+Type  : Minimum Pulse Width 'PI_CLK'
+Slack : 1.711
+TNS   : 0.000
+
+Type  : Minimum Pulse Width 'C8M'
+Slack : 63.561
+TNS   : 0.000
+
+------------------------------------------------------------

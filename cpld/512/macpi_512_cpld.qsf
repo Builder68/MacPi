@@ -1,0 +1,119 @@
+# SPDX-License-Identifier: MIT
+# macpi_512_cpld.qsf for the MacPi 512 board (22 December 2026). U1 is wired pin for pin like the PiStorm Rev B
+# (github.com/captain-amygdala/pistorm, rtl/pistorm.qsf), plus the onboard Z53C8003VSG SCSI controller on Bank 2.
+# LED_ACT is on pin 83, M68K_SCSI_DRQ on pin 70 (via U6), and 53C80 control/address on pins 84-87, 89, 91, 92, 95
+# (skipping pins 88 and 90 so the board accepts either EPM240T100 or EPM570T100). /BGACK is tied straight to +5 V on
+# a 128K/512K/512Ke/Plus: the card takes the bus with /BR alone.
+# Files compiled for the MacPi_SE board have other pins and must not be programmed here.
+set_global_assignment -name FAMILY "MAX II"
+set_global_assignment -name DEVICE EPM240T100C5
+set_global_assignment -name TOP_LEVEL_ENTITY macpi_512_cpld
+set_global_assignment -name VERILOG_FILE macpi_512_cpld.v
+set_global_assignment -name SDC_FILE macpi_512_cpld.sdc
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS "AS INPUT TRI-STATED WITH WEAK PULL-UP"
+set_global_assignment -name STRATIX_DEVICE_IO_STANDARD "3.3-V LVTTL"
+
+set_location_assignment PIN_2 -to PI_D[0]
+set_location_assignment PIN_3 -to PI_D[1]
+set_location_assignment PIN_4 -to PI_D[2]
+set_location_assignment PIN_5 -to PI_D[3]
+set_location_assignment PIN_6 -to PI_D[4]
+set_location_assignment PIN_7 -to PI_D[5]
+set_location_assignment PIN_8 -to PI_D[11]
+set_location_assignment PIN_12 -to PI_CLK
+set_location_assignment PIN_14 -to PI_D[13]
+set_location_assignment PIN_15 -to PI_D[12]
+set_location_assignment PIN_16 -to PI_D[9]
+set_location_assignment PIN_17 -to PI_D[8]
+set_location_assignment PIN_18 -to PI_D[15]
+set_location_assignment PIN_19 -to PI_D[14]
+set_location_assignment PIN_20 -to PI_D[10]
+set_location_assignment PIN_21 -to PI_D[7]
+set_location_assignment PIN_26 -to PI_D[6]
+set_location_assignment PIN_27 -to PI_A[0]
+set_location_assignment PIN_28 -to PI_A[1]
+set_location_assignment PIN_29 -to PI_WR
+set_location_assignment PIN_30 -to PI_TXN_IN_PROGRESS
+set_location_assignment PIN_33 -to PI_IPL_ZERO
+set_location_assignment PIN_34 -to PI_RESET
+set_location_assignment PIN_35 -to PI_RD
+set_location_assignment PIN_36 -to LTCH_D_WR_U
+set_location_assignment PIN_38 -to LTCH_D_RD_OE_n
+set_location_assignment PIN_40 -to LTCH_D_WR_L
+set_location_assignment PIN_41 -to LTCH_D_WR_OE_n
+set_location_assignment PIN_42 -to LTCH_A_8
+set_location_assignment PIN_43 -to LTCH_A_OE_n
+set_location_assignment PIN_44 -to LTCH_A_0
+set_location_assignment PIN_47 -to LTCH_A_16
+set_location_assignment PIN_48 -to LTCH_A_24
+set_location_assignment PIN_49 -to LTCH_D_RD_L
+set_location_assignment PIN_50 -to LTCH_D_RD_U
+set_location_assignment PIN_52 -to M68K_VMA_n
+set_location_assignment PIN_53 -to M68K_E
+set_location_assignment PIN_54 -to M68K_VPA_n
+set_location_assignment PIN_55 -to M68K_BERR_n
+set_location_assignment PIN_56 -to M68K_IPL_n[0]
+set_location_assignment PIN_57 -to M68K_FC[2]
+set_location_assignment PIN_58 -to M68K_IPL_n[1]
+set_location_assignment PIN_61 -to M68K_IPL_n[2]
+set_location_assignment PIN_62 -to M68K_CLK
+set_location_assignment PIN_64 -to M68K_FC[1]
+set_location_assignment PIN_66 -to M68K_FC[0]
+set_location_assignment PIN_67 -to M68K_RESET_n
+set_location_assignment PIN_69 -to M68K_BR_n
+set_location_assignment PIN_71 -to M68K_BG_n
+set_location_assignment PIN_72 -to M68K_AS_n
+set_location_assignment PIN_73 -to M68K_UDS_n
+set_location_assignment PIN_74 -to M68K_LDS_n
+set_location_assignment PIN_75 -to M68K_RW
+set_location_assignment PIN_76 -to M68K_DTACK_n
+set_location_assignment PIN_83 -to LED_ACT
+
+# MacPi 512 onboard 53C80 SCSI controller (Bank 2; skips PIN_88/PIN_90 for EPM570T100 compatibility)
+set_location_assignment PIN_70 -to M68K_SCSI_DRQ
+set_location_assignment PIN_84 -to SCSI_CS_n
+set_location_assignment PIN_85 -to SCSI_DACK_n
+set_location_assignment PIN_86 -to SCSI_IOR_n
+set_location_assignment PIN_87 -to SCSI_IOW_n
+set_location_assignment PIN_89 -to SCSI_A0
+set_location_assignment PIN_91 -to SCSI_A1
+set_location_assignment PIN_92 -to SCSI_A2
+set_location_assignment PIN_95 -to SCSI_RESET_n
+
+# as the PiStorm's own project has them: a loose lead must not read as an interrupt
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to M68K_IPL_n[0]
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to M68K_IPL_n[1]
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to M68K_IPL_n[2]
+
+set_global_assignment -name USE_CONFIGURATION_DEVICE ON
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+
+# Speed before size, for the 200 MHz clock
+set_global_assignment -name MAXII_OPTIMIZATION_TECHNIQUE SPEED
+set_global_assignment -name STATE_MACHINE_PROCESSING "ONE-HOT"
+set_global_assignment -name FITTER_EFFORT "STANDARD FIT"
+# The best of the placements tried with Quartus 20.1 (22 December 2026), with the Fitter's extra margin in the .sdc: 199.28 MHz in Quartus's slow
+# model (85 C, lowest supply), 0.018 ns short of 200 MHz on three paths; the stock PiStorm firmware reaches about 169 MHz there
+set_global_assignment -name SEED 5
+# The synchronizer registers are never copied or merged
+set_global_assignment -name ROUTER_REGISTER_DUPLICATION OFF
+set_instance_assignment -name PRESERVE_REGISTER ON -to "wr_sync*"
+set_instance_assignment -name PRESERVE_REGISTER ON -to "rd_sync*"
+set_instance_assignment -name PRESERVE_REGISTER ON -to "c8m_sync*"
+set_instance_assignment -name PRESERVE_REGISTER ON -to "e_sync*"
+set_instance_assignment -name PRESERVE_REGISTER ON -to "dtack_sync*"
+set_instance_assignment -name PRESERVE_REGISTER ON -to "vpa_sync*"
+set_instance_assignment -name PRESERVE_REGISTER ON -to "berr_sync*"
+set_instance_assignment -name PRESERVE_REGISTER ON -to "bg_sync*"
+set_instance_assignment -name PRESERVE_REGISTER ON -to "as_sync*"
+set_instance_assignment -name PRESERVE_REGISTER ON -to "reset_sync*"
+set_instance_assignment -name PRESERVE_REGISTER ON -to "swst_sync*"
+set_instance_assignment -name PRESERVE_REGISTER ON -to "drq_sync*"
+
+# Firmware ID = the JTAG usercode, which Aurora68's kernel prints in its log and uses on 128K/512K/512Ke to enable $5FF000 SCSI:
+#   001055nn  MacPi 512 board (128K/512K/512Ke + onboard 53C80)  00105Fnn  MacPi Plus board (Plus and 512K, no onboard 53C80)
+#   00105Dnn  MacPi SE card (SE PDS board)                       00105Enn  PiStorm Rev B in an SE's slot (test versions)
+# nn goes up by one for every compiled file that is shared. Compiled files are named <Board>_CPLD_<ID>_<state>.svf/.pof;
+# state: untested (simulated only), beta (runs on hardware, under test), release.
+set_global_assignment -name USE_CHECKSUM_AS_USERCODE OFF
+set_global_assignment -name STRATIX_JTAG_USER_CODE 00105501

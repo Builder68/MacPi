@@ -1,0 +1,14 @@
+.DS_Store
+# Quartus output, if the firmware is compiled here
+cpld/*/db/
+cpld/*/incremental_db/
+cpld/*/output_files/
+cpld/*/*.qws
+# made by tests/run.sh, or supplied by you
+tests/work/
+pal_*.v
+iwm.v
+*.jed
+*.JED
+*.EQN
+__pycache__/

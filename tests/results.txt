@@ -1,0 +1,23 @@
+MacPi firmware tests, 23 December 2026, Icarus Verilog 14.0 (development version), made by tests/run.sh
+Names with "bad" are wrong on purpose and must fail. Simulation only.
+
+512_bad_bmu1_iwm_no_as       FAIL  as expected  22090 checks, 18 failures
+512_bad_bmu2_245_no_dtack    FAIL  as expected  8715 checks, 264 failures
+512_bad_hold10               FAIL  as expected  22069 checks, 316 failures
+512_bad_tsm_dtack_early      FAIL  as expected  7792 checks, 231 failures
+512_pal15                    PASS  as expected  8451 checks, 0 failures
+512_pal15_clock25            PASS  as expected  8451 checks, 0 failures
+512_pal15_slow_parts         PASS  as expected  8451 checks, 0 failures
+512_pal25                    PASS  as expected  8451 checks, 0 failures
+bad_ref68000_hold6           FAIL  as expected  4487 checks, 213 failures
+plus_bad_bmu1_iwm_no_as      FAIL  as expected  21856 checks, 18 failures
+plus_bad_bmu2_245_no_dtack   FAIL  as expected  8487 checks, 254 failures
+plus_bad_hold10              FAIL  as expected  21853 checks, 314 failures
+plus_bad_tsm_dtack_early     FAIL  as expected  7578 checks, 231 failures
+plus_pal15                   PASS  as expected  8233 checks, 0 failures
+plus_pal15_clock25           PASS  as expected  8235 checks, 0 failures
+plus_pal15_slow_parts        PASS  as expected  8233 checks, 0 failures
+plus_pal25                   PASS  as expected  8233 checks, 0 failures
+ref68000_pal15               PASS  as expected  4512 checks, 0 failures
+ref68000_pal25               PASS  as expected  4512 checks, 0 failures
+19 runs, 0 unexpected, 200689 checks
