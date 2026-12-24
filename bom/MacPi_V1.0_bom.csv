@@ -9,7 +9,7 @@ D2,1,SM5817 Schottky diode,SOD-123,,,,512Ke only,
 J2,1,"2x20 pin header, right angle, 2.54 mm",Through-hole,TSW-120-08-L-D-RA,Samtec,,Both,To the Raspberry Pi
 J3,1,"1x32 pin header, 2.54 mm",Through-hole,,,,Both,"To the 68000, pins 1 to 32; on the bottom side"
 J4,1,"1x32 pin header, 2.54 mm",Through-hole,,,,Both,"To the 68000, pins 33 to 64; on the bottom side"
-(on the Mac),2,"1x32 female header strip, 2.54 mm",Through-hole,,,,Both,"Not on the board: soldered to the legs of the Mac's 68000; J3 and J4 plug in"
+(on the Mac),2,"1x32 female header strip, 2.54 mm, standard height",Through-hole,,,,Both,"Not on the board: soldered to the legs of the Mac's 68000; J3 and J4 plug in"
 J5,1,"2x13 pin header, right angle, 2.54 mm",Through-hole,,,,512Ke only,SCSI ribbon cable; on the bottom side
 J6,1,"1x4 pin header, right angle, 2.54 mm",Through-hole,,,,Auxiliary power only,+5 V input
 JP1,1,"1x2 pin header and jumper, 2.54 mm",Through-hole,,,,Auxiliary power only,Leave open: see docs/auxiliary-power.md
